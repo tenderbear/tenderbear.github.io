@@ -1,0 +1,83 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  projects: CollectionEntry<'work'>[];
+}
+
+const { projects } = Astro.props;
+const [first] = projects;
+---
+
+<section class="rail" id="work" aria-label="Selected work" data-rail>
+  <div class="pin" data-pin>
+    <slot />
+    <div class="track" data-track>
+      {projects.map((p) => (
+        <a
+          class="slide"
+          href={`/work/${p.id}/`}
+          data-title={p.data.title}
+          data-sub={p.data.summary}
+          data-cursor="View"
+          aria-label={`${p.data.title} case study`}
+          transition:name={`art-${p.id}`}
+        >
+          <ProjectArt art={p.data.art} />
+        </a>
+      ))}
+    </div>
+    <div class="frame">
+      <div class="meta">
+        <p class="t" aria-live="polite">
+          <span class="ink" data-title-out>{first.data.title}</span><br />
+          <span data-sub-out>{first.data.summary}</span>
+        </p>
+        <span class="count"><span data-count>1</span>/{projects.length}</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i data-bar></i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rail { position: relative; }
+  /* Toda la portada cabe en una pantalla: texto arriba, carrusel ocupando el alto que sobra.
+     clip y no hidden: así el foco del teclado no puede desplazar el carrusel por su cuenta */
+  .pin {
+    height: 100vh; height: 100svh; overflow: hidden; overflow: clip;
+    display: flex; flex-direction: column; padding: clamp(24px, 5vh, 56px) 0 clamp(20px, 4vh, 40px);
+  }
+  .track {
+    flex: 1; min-height: 0; margin-top: clamp(24px, 4vh, 48px);
+    display: flex; gap: 10px; padding-left: var(--frameLeft); padding-right: 24px; will-change: transform;
+  }
+  .slide {
+    flex: 0 0 auto; position: relative; overflow: hidden; border-radius: 14px;
+    height: 100%; max-height: 52vh; aspect-ratio: 832 / 600; max-width: min(680px, 80vw);
+    align-self: flex-end;
+    transform: translateZ(0);
+  }
+  .slide:hover :global(.art) { scale: 1.025; }
+  .slide:focus-visible { outline-offset: 4px; }
+  .frame { width: min(var(--col), calc(100% - 48px)); margin-left: var(--frameLeft); }
+  .meta { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 1.0625rem; line-height: 1.45; }
+  /* Alto fijo de tres líneas (nombre + descripción en dos): si cambiara, el carrusel saltaría de tamaño */
+  .t { height: 4.35em; overflow: hidden; }
+  .t span { display: inline-block; }
+  .count { flex: none; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+  .bar { height: 2px; background: var(--line); margin-top: 14px; border-radius: 2px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
+
+  /* Sin JS o con movimiento reducido: carrusel nativo con scroll horizontal */
+  :global(html:not(.motion)) .pin { overflow: visible; }
+  :global(html:not(.motion)) .track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+  :global(html:not(.motion)) .slide { scroll-snap-align: center; }
+  :global(html:not(.motion)) .bar { display: none; }
+
+  @media (max-width: 640px) {
+    .track { padding-left: 24px; }
+    .slide { aspect-ratio: 4 / 5; max-width: 84vw; }
+  }
+</style>

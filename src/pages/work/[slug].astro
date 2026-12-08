@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectArt from '../../components/ProjectArt.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const hasBody = Boolean(project.body?.trim());
+---
+
+<Base title={`${project.data.title}, Nico Soto-Aguilar`} description={project.data.summary}>
+  <nav class="frame top label" data-reveal>
+    <a class="link" href="/#work">← Nico Soto-Aguilar</a>
+  </nav>
+
+  <div class="hero" transition:name={`art-${project.id}`}>
+    <ProjectArt art={project.data.art} />
+  </div>
+
+  <article class="frame body">
+    <header data-reveal>
+      <h1 class="display">{project.data.title}</h1>
+      <p class="lead summary">{project.data.summary}</p>
+    </header>
+    {hasBody ? <div class="prose" data-reveal><Content /></div> : <p class="soon label" data-reveal>Case study coming soon</p>}
+  </article>
+
+  <footer class="frame">
+    <a class="next" href={`/work/${next.id}/`} data-reveal>
+      <span class="label">Next</span>
+      <span class="display small">{next.data.title}</span>
+    </a>
+  </footer>
+</Base>
+
+<style>
+  .frame { width: var(--frame); margin-left: var(--frameLeft); }
+  .top { padding: 48px 0 32px; }
+  .top a { color: var(--muted); }
+  .hero {
+    position: relative; overflow: hidden; border-radius: 14px;
+    width: var(--frame); margin-left: var(--frameLeft); aspect-ratio: 832 / 600; max-height: 72vh;
+  }
+  .body { padding: 48px 0 0; }
+  .summary { margin-top: 16px; max-width: 30ch; color: var(--muted); }
+  .soon { margin-top: 40px; }
+  .prose { margin-top: 48px; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
+  .prose :global(p + p) { margin-top: 1.1em; }
+  footer { padding: 120px 0 96px; }
+  .next { display: inline-flex; flex-direction: column; gap: 10px; color: var(--muted); }
+  .next .small { font-size: clamp(2rem, 4vw, 3rem); transition: transform 0.6s var(--ease-out); }
+  .next:hover .small { transform: translateX(8px); }
+  @media (max-width: 640px) { .hero { aspect-ratio: 4 / 5; } }
+</style>
