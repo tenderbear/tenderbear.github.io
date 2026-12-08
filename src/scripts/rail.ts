@@ -18,7 +18,6 @@ export function initRail({ reduce, lenis }: Options) {
   const titleOut = rail.querySelector<HTMLElement>('[data-title-out]')!;
   const subOut = rail.querySelector<HTMLElement>('[data-sub-out]')!;
   const countOut = rail.querySelector<HTMLElement>('[data-count]')!;
-  const bar = rail.querySelector<HTMLElement>('[data-bar]')!;
 
   const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
   let current = 0;
@@ -50,7 +49,6 @@ export function initRail({ reduce, lenis }: Options) {
       scrub: 0.8,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        gsap.set(bar, { scaleX: self.progress });
         setActive(Math.round(self.progress * (slides.length - 1)));
       },
     },
