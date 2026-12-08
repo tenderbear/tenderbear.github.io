@@ -1,5 +1,5 @@
 :root {
-  --bg: #f3f3f2;
+  --bg: #f6f6f5;
   --ink: #141413;
   --muted: #6b6b69;
   --line: #e0e0de;
@@ -14,7 +14,7 @@
   --font: 'Geist Variable', system-ui, sans-serif;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --grotesk: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+  --grotesk: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   /* Ancho y margen de la grilla: el texto se alinea con el borde del primer proyecto */
   --frame: min(1040px, calc(100% - 48px));
   --frameLeft: max(24px, calc(50% - 520px));
@@ -65,10 +65,10 @@ em { font-style: italic; }
   margin: 0; text-wrap: balance;
 }
 .display em { letter-spacing: -0.01em; }
-/* Título brutalista: grotesca condensada, negra, en mayúsculas y con interlineado apretado */
+/* Título con carácter: grotesca condensada de tamaño óptico grande, con cortes de tinta marcados */
 .brutal {
-  font-family: var(--grotesk); font-weight: 800; font-stretch: 62%; color: var(--ink);
-  text-transform: uppercase; line-height: 0.84; letter-spacing: -0.012em;
+  font-family: var(--grotesk); font-weight: 760; font-stretch: 75%; color: var(--ink);
+  font-variation-settings: 'opsz' 96; line-height: 0.9; letter-spacing: -0.035em;
   margin: 0; text-wrap: balance;
 }
 .lead {
@@ -82,10 +82,16 @@ em { font-style: italic; }
 }
 
 /* Grano fino detrás del contenido para que el gris se lea como cemento y no como un plano liso */
+/* Terrazo: pintas cobalto y grises sobre el gris casi blanco */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('/terrazzo.svg') 0 0 / 320px 320px;
+}
+@media (prefers-color-scheme: dark) { body::before { opacity: 0.35; } }
 body::after {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.14; mix-blend-mode: multiply;
+  opacity: 0.07; mix-blend-mode: multiply;
 }
 @media (prefers-color-scheme: dark) { body::after { mix-blend-mode: screen; opacity: 0.12; } }
 

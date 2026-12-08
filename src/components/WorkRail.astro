@@ -60,22 +60,21 @@ const [first] = projects;
     transition:
       translate 0.8s var(--ease-out),
       scale 0.8s var(--ease-out),
-      box-shadow 0.8s var(--ease-out),
-      opacity 0.6s var(--ease-out);
+      box-shadow 0.8s var(--ease-out);
   }
-  /* Al pasar el cursor la tarjeta se levanta y crece apenas; las demás ceden un poco */
+  /* Al pasar el cursor la tarjeta se levanta y crece apenas */
   @media (hover: hover) {
     .slide:hover {
       translate: 0 -8px; scale: 1.012;
       box-shadow: 0 2px 4px rgba(20, 20, 19, 0.04), 0 24px 48px -16px rgba(20, 20, 19, 0.28);
     }
     .slide:hover :global(.art) { scale: 1.03; }
-    .track:has(.slide:hover) .slide:not(:hover) { opacity: 0.72; }
   }
   @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
   .slide:focus-visible { outline-offset: 4px; }
   .frame { width: min(var(--col), calc(100% - 48px)); margin-left: var(--frameLeft); }
-  .meta { margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; font-size: 1.0625rem; line-height: 1.45; }
+  .meta { margin-top: 16px; font-size: 0.9375rem; line-height: 1.45; }
+  .meta .ink { font-weight: 500; letter-spacing: -0.01em; }
   /* Alto fijo de tres líneas (nombre + descripción en dos): si cambiara, el carrusel saltaría de tamaño */
   .t { height: 4.35em; overflow: hidden; }
   .t span { display: inline-block; }
