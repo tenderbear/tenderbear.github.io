@@ -12,7 +12,7 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
     <section class="intro">
       <div class="who">
         <div class="name">
-          <h1 class="brutal" data-reveal>Nico<br />Soto-Aguilar</h1>
+          <h1 class="brutal" data-reveal>Nico Soto-Aguilar</h1>
           <p class="label" data-reveal>Senior Product Designer</p>
         </div>
         <Polaroid />
@@ -34,7 +34,7 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
     flex: none; width: min(var(--col), calc(100% - 48px)); margin-left: var(--frameLeft);
     display: flex; flex-direction: column; gap: clamp(18px, 3vh, 32px);
   }
-  .intro .brutal { font-size: clamp(2.25rem, 3.6vw, 3rem); }
+  .intro .brutal { font-size: clamp(1.5rem, 2.4vw, 1.875rem); white-space: nowrap; }
   .who { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
   .name { display: flex; flex-direction: column; gap: 12px; }
   .text { display: flex; flex-direction: column; gap: clamp(12px, 2vh, 20px); }
