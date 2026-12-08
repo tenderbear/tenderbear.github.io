@@ -14,7 +14,7 @@
   --font: 'Geist Variable', system-ui, sans-serif;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --grotesk: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --grotesk: 'KoHo', 'Helvetica Neue', Arial, sans-serif;
   /* Ancho y margen de la grilla: el texto se alinea con el borde del primer proyecto */
   --frame: min(1040px, calc(100% - 48px));
   --frameLeft: max(24px, calc(50% - 520px));
@@ -65,10 +65,10 @@ em { font-style: italic; }
   margin: 0; text-wrap: balance;
 }
 .display em { letter-spacing: -0.01em; }
-/* Título con carácter: grotesca condensada de tamaño óptico grande, con cortes de tinta marcados */
+/* Título con carácter: KoHo, de terminaciones redondeadas y ritmo propio */
 .brutal {
-  font-family: var(--grotesk); font-weight: 760; font-stretch: 75%; color: var(--ink);
-  font-variation-settings: 'opsz' 96; line-height: 0.9; letter-spacing: -0.035em;
+  font-family: var(--grotesk); font-weight: 600; color: var(--ink);
+  line-height: 1; letter-spacing: -0.02em;
   margin: 0; text-wrap: balance;
 }
 .lead {
