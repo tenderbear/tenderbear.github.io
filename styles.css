@@ -1,0 +1,91 @@
+/* Propuesta 6: columna de texto angosta + carrusel anclado. El scroll vertical recorre el carrusel completo antes de seguir. */
+:root{
+  --bg:#FFFFFF; --ink:#0A0A0A; --muted:#7A7A7A; --line:#EDEDED;
+  --green:#0A332B; --lime:#DAFF00; --warm:#E8E3DA; --purple:#754CF0; --coral:#FF5933;
+  --font:"Geist", system-ui, sans-serif;
+  --col: 420px;            /* ancho de la columna de texto */
+  --colLeft: max(24px, calc(50% - 200px)); /* donde arranca la columna */
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--muted);font-family:var(--font);font-size:1.0625rem;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.col{width:min(var(--col), calc(100% - 48px));margin-left:var(--colLeft)}
+.ink{color:var(--ink)}
+p{margin:0}
+
+.intro{padding:64px 0 0}
+.intro .who{margin-bottom:64px}
+.intro p+p{margin-top:22px}
+.now{margin-top:22px}
+
+/* ===== Carrusel anclado ===== */
+.rail{position:relative;margin-top:120px}              /* su altura la define JS: viewport + recorrido horizontal */
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.track{display:flex;gap:10px;padding-left:max(24px, calc(50% - 416px));padding-right:24px;will-change:transform}
+.slide{flex:0 0 auto;width:min(832px, 86vw);aspect-ratio:832/600;max-height:68vh;border-radius:14px;overflow:hidden;position:relative}
+.slide-meta{margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.slide-meta .t{min-height:2.9em}
+.count{font-variant-numeric:tabular-nums;font-size:.9375rem}
+.bar{height:2px;background:var(--line);margin-top:18px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* Arte abstracto por proyecto. Reemplazar por capturas reales. */
+.s-ray{background:var(--green)}
+.s-ray .stack{position:absolute;inset:16% 22%;display:flex;flex-direction:column-reverse;gap:12px}
+.s-ray .stack div{flex:1;border:2px solid var(--lime);border-radius:10px;color:var(--lime);font-weight:500;padding:12px 16px;font-size:clamp(.75rem,1.4vw,1rem)}
+.s-ray .stack div:first-child{background:var(--lime);color:var(--green)}
+.s-ray .stack .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0;padding:0}
+.s-ray .stack .pair span{border:2px solid var(--lime);border-radius:10px;padding:12px 16px}
+
+.s-money{background:#EFEFEC}
+.browser{position:absolute;left:10%;right:10%;top:13%;bottom:-6%;background:#fff;border-radius:12px 12px 0 0;box-shadow:0 30px 60px rgba(0,0,0,.08)}
+.browser:before{content:"";position:absolute;left:18px;top:16px;width:46px;height:10px;border-radius:6px;background:#E3E3E0}
+.steps{position:absolute;left:8%;right:8%;top:22%;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.steps span{height:6px;border-radius:4px;background:#E3E3E0}
+.steps span:nth-child(-n+2){background:var(--green)}
+.form{position:absolute;left:8%;width:46%;top:34%;display:flex;flex-direction:column;gap:12px}
+.form span{height:38px;border-radius:8px;border:1.5px solid #E3E3E0}
+.form span:last-child{width:42%;background:var(--green);border:0;border-radius:999px;margin-top:8px}
+
+.s-app{background:var(--warm)}
+.phone{position:absolute;left:50%;top:10%;bottom:-14%;aspect-ratio:9/19;transform:translateX(-50%);background:#fff;border-radius:34px;box-shadow:0 0 0 8px #1A1A1A}
+.phone .bal{position:absolute;left:8%;right:8%;top:10%;height:26%;background:var(--green);border-radius:18px}
+.phone .bal:after{content:"";position:absolute;left:12%;bottom:18%;width:56%;height:16%;background:var(--lime);border-radius:6px}
+.phone .rows{position:absolute;left:8%;right:8%;top:42%;display:flex;flex-direction:column;gap:10px}
+.phone .rows span{height:34px;border-radius:10px;background:#F1EEE8}
+
+.s-factor{background:var(--purple)}
+.invoice{position:absolute;width:38%;aspect-ratio:3/4;background:#fff;border-radius:10px;top:50%;left:50%;transform:translate(-62%,-50%) rotate(-5deg)}
+.invoice.b{transform:translate(-30%,-46%) rotate(4deg);background:#F4F1FF}
+.invoice:before{content:"";position:absolute;left:12%;top:10%;width:40%;height:8%;background:#E4DEFA;border-radius:4px}
+.invoice:after{content:"";position:absolute;left:12%;right:12%;bottom:12%;height:14%;background:var(--purple);opacity:.9;border-radius:6px}
+
+.s-pp{background:#F6F5F8}
+.table{position:absolute;left:8%;right:8%;top:14%;bottom:14%;background:#fff;border-radius:12px;box-shadow:0 20px 50px rgba(40,20,60,.08);
+  display:flex;flex-direction:column;padding:4% 4%;gap:3.5%}
+.table span{flex:1;border-bottom:1px solid #EEEAF2;display:grid;grid-template-columns:2fr 1fr 1fr;gap:8%;align-items:center}
+.table span:before,.table span:after{content:"";height:9px;border-radius:5px;background:#E9E5EF}
+.table span:first-child:before{background:#C2177A}
+.chip{position:absolute;right:12%;top:20%;padding:6px 12px;border-radius:999px;background:#C2177A;color:#fff;font-size:.8125rem;font-weight:500}
+
+/* ===== Secciones posteriores ===== */
+section.after{padding:120px 0 0}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px}
+.list b{display:block;font-weight:400;color:var(--ink)}
+footer{padding:120px 0 96px}
+footer ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+
+/* Sin JS o con movimiento reducido: carrusel nativo con scroll horizontal */
+.static .rail{height:auto!important}
+.static .pin{position:relative;height:auto;overflow:visible}
+.static .track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-bottom:8px}
+.static .slide{scroll-snap-align:center}
+.static .bar{display:none}
+@media (max-width:640px){
+  :root{--colLeft:24px}
+  .track{padding-left:24px}
+  .slide{width:84vw;aspect-ratio:4/5}
+}
