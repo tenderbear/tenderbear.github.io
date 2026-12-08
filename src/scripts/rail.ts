@@ -17,7 +17,6 @@ export function initRail({ reduce, lenis }: Options) {
   const slides = gsap.utils.toArray<HTMLAnchorElement>('.slide', track);
   const titleOut = rail.querySelector<HTMLElement>('[data-title-out]')!;
   const subOut = rail.querySelector<HTMLElement>('[data-sub-out]')!;
-  const countOut = rail.querySelector<HTMLElement>('[data-count]')!;
 
   const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
   let current = 0;
@@ -29,7 +28,6 @@ export function initRail({ reduce, lenis }: Options) {
     current = i;
     titleOut.textContent = slides[i].dataset.title ?? '';
     subOut.textContent = slides[i].dataset.sub ?? '';
-    countOut.textContent = String(i + 1);
     gsap.fromTo(
       [titleOut, subOut],
       { y: 8, opacity: 0, filter: 'blur(4px)' },

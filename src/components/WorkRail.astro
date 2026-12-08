@@ -34,7 +34,6 @@ const [first] = projects;
           <span class="ink" data-title-out>{first.data.title}</span><br />
           <span data-sub-out>{first.data.summary}</span>
         </p>
-        <span class="count"><span data-count>1</span>/{projects.length}</span>
       </div>
     </div>
   </div>
@@ -80,7 +79,6 @@ const [first] = projects;
   /* Alto fijo de tres líneas (nombre + descripción en dos): si cambiara, el carrusel saltaría de tamaño */
   .t { height: 4.35em; overflow: hidden; }
   .t span { display: inline-block; }
-  .count { flex: none; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
 
   /* Sin JS o con movimiento reducido: carrusel nativo con scroll horizontal */
   :global(html:not(.motion)) .pin { overflow: visible; }

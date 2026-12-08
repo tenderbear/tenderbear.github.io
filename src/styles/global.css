@@ -1,10 +1,12 @@
 :root {
-  --bg: #f1f0ed;
+  --bg: #f3f3f2;
   --ink: #141413;
-  --muted: #6b6965;
-  --line: #dfddd8;
-  --pill: #0a0a0a;
-  --pill-ink: #ffffff;
+  --muted: #6b6b69;
+  --line: #e0e0de;
+  --primary: #1d46d8;
+  --primary-ink: #ffffff;
+  --pill: var(--primary);
+  --pill-ink: var(--primary-ink);
   --green: #0a332b;
   --lime: #daff00;
   --warm: #e8e3da;
@@ -24,12 +26,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #262624;
+    --bg: #1f1f1e;
     --ink: #eeede9;
     --muted: #9b9993;
     --line: #3a3936;
-    --pill: #eeede9;
-    --pill-ink: #262624;
+    --primary: #6d8bff;
+    --primary-ink: #0e1430;
+    --pill: var(--primary);
+    --pill-ink: var(--primary-ink);
     color-scheme: dark;
   }
 }
@@ -85,9 +89,11 @@ body::after {
 }
 @media (prefers-color-scheme: dark) { body::after { mix-blend-mode: screen; opacity: 0.12; } }
 
-::selection { background: var(--lime); color: var(--green); }
+::selection { background: var(--primary); color: var(--primary-ink); }
 p { margin: 0; }
 a { color: var(--ink); text-decoration: none; }
+/* El azul cobalto se reserva para las acciones: links, cursor, foco y selección */
+a.link { color: var(--primary); }
 
 /* Subrayado que se dibuja de izquierda a derecha */
 .link {
@@ -96,7 +102,7 @@ a { color: var(--ink); text-decoration: none; }
 }
 .link:hover { background-size: 100% 1px; }
 
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
 
 .col { width: min(var(--col), calc(100% - 48px)); margin-left: var(--colLeft); }
 .ink { color: var(--ink); }
