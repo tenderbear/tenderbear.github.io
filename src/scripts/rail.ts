@@ -18,7 +18,12 @@ export function initRail({ reduce, lenis }: Options) {
   const titleOut = rail.querySelector<HTMLElement>('[data-title-out]')!;
   const subOut = rail.querySelector<HTMLElement>('[data-sub-out]')!;
 
-  const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+  // Se mide hasta el borde del último proyecto más el padding derecho: scrollWidth no cuenta ese padding en flex
+  const dist = () => {
+    const last = slides[slides.length - 1];
+    const padRight = parseFloat(getComputedStyle(track).paddingRight);
+    return Math.max(0, last.offsetLeft + last.offsetWidth + padRight - window.innerWidth);
+  };
   let current = 0;
 
   function setActive(i: number) {

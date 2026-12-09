@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import ProjectArt from './ProjectArt.astro';
+import ProjectCover from './ProjectCover.astro';
 
 interface Props {
   projects: CollectionEntry<'work'>[];
@@ -24,7 +24,7 @@ const [first] = projects;
           aria-label={`${p.data.title} case study`}
           transition:name={`art-${p.id}`}
         >
-          <ProjectArt art={p.data.art} />
+          <ProjectCover src={p.data.cover} alt={`${p.data.title} screens`} eager />
         </a>
       ))}
     </div>

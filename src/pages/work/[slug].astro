@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import ProjectArt from '../../components/ProjectArt.astro';
+import ProjectCover from '../../components/ProjectCover.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -22,7 +22,7 @@ const hasBody = Boolean(project.body?.trim());
   </nav>
 
   <div class="hero" transition:name={`art-${project.id}`}>
-    <ProjectArt art={project.data.art} />
+    <ProjectCover src={project.data.cover} alt={`${project.data.title} screens`} eager />
   </div>
 
   <article class="frame body">
